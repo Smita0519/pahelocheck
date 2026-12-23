@@ -85,7 +85,7 @@ For the other 106 the spot was picked by eye and saved in `ai_training/crop_poin
 - On fold 0, version 1 scored 0.888 on quick crops but 0.829 on skin only. It was using the background a bit.
 - Fold numbers are a little too kind, because each check fold also chose when to stop training.
 
-## Final cut-offs (AI-24)
+## First version 2 cut-offs (AI-24), replaced below
 
 The server uses the fold 0 model. Fold 0 check photos: 31 jaundiced, 85 normal. Small file AUC 0.828.
 
@@ -114,3 +114,32 @@ corners of the crop and not the middle of the skin. So it has not fully learned 
 
 104 check photos went through the server code and the training code. Biggest difference: 0.0.
 The other 12 were stopped by the blur check.
+
+# Fixing the weak points
+
+Two problems: too many false alarms, and heatmaps that point at the edges of the crop.
+
+| Tried, all on 5 folds | Average AUC |
+|---|---|
+| Correct the light using the white sheet | 0.76 |
+| Ignore the border of the crop | 0.71 to 0.76 |
+| Small tiles of clean skin only | 0.69 to 0.77 |
+| EfficientNet-B0 (not fine-tuned) | 0.76 to 0.80 |
+| **Version 2 mixed with a skin colour model (used now)** | **0.822**, worst 0.774 |
+
+- Half of the score now comes from skin colour only, which cannot look at edges. The network half still can.
+- The gain over version 2 is about 0.02, and could be zero with this few photos.
+- The colour of the bed sheet alone gives AUC 0.70. The light was different for the two groups, so we do not use it.
+- These were picked by comparing many ideas on the same folds, so the number is a little too kind.
+
+Cut-offs now come from all 5 folds (153 jaundiced, 429 normal): low 0.31, high 0.79.
+
+| Low line | Jaundiced caught | Normal cleared |
+|---|---|---|
+| **0.31 (used now)** | 146 of 153 (95%) | 166 of 429 (39%) |
+| 0.42 | 139 of 153 (91%) | 257 of 429 (60%) |
+| 0.46 | 131 of 153 (86%) | 277 of 429 (65%) |
+| 0.54 | 123 of 153 (80%) | 320 of 429 (75%) |
+
+Why it is hard to go further: another study on the same photos (mdpi.com/2504-4990/7/4/136) reports
+accuracy 0.78 and recall 0.75. It says staff labelled the babies by looking, not with a blood test.
