@@ -1,0 +1,7 @@
+tensorflow
+ai-edge-litert
+opencv-python-headless
+pillow
+numpy
+pandas
+scikit-learn

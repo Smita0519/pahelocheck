@@ -9,6 +9,6 @@ __pycache__/
 *.rar
 *.zip
 crops/
-crops_v1/
+crops_*/
 *.keras
 *.npy

@@ -1,0 +1,189 @@
+# AI-08: one line = one baby (or one crib where babies share the photos).
+# Matched by eye: same blanket, nappy, wrist band, clamp, face. If unsure, joined.
+# A photo that is not listed here gets a group of its own.
+jaundice 4 5 8
+jaundice 6 7 10
+jaundice 9 11 12
+jaundice 13-15
+jaundice 16 17 19
+jaundice 18 20 22 23
+jaundice 21 24 26 27
+jaundice 25 28 29
+jaundice 30-33
+jaundice 34-39
+jaundice 40-45
+jaundice 46-49
+jaundice 50-53
+jaundice 54-57 59
+jaundice 58 60-63
+jaundice 66-72
+jaundice 73-76
+jaundice 77-80
+jaundice 82 83 85
+jaundice 86-88
+jaundice 89 90
+jaundice 92 93 95
+jaundice 94 96 97
+jaundice 98-101
+jaundice 102-104
+jaundice 105-107
+jaundice 111 112
+jaundice 113-115
+jaundice 116 117 119
+jaundice 118 120 122 123
+jaundice 121 124 125
+jaundice 126 130 132
+jaundice 127 128 131 133
+jaundice 134-136
+jaundice 137-139 142
+jaundice 140 141 145
+jaundice 143 144 149
+jaundice 146-148 151
+jaundice 150 152-154
+jaundice 155-157
+jaundice 158-160 162
+jaundice 161 163 165
+jaundice 164 166
+jaundice 167 168
+jaundice 169-171
+jaundice 172 173
+jaundice 176-179
+jaundice 180-182 186
+jaundice 183-185 190
+jaundice 192-196
+jaundice 198-200
+normal 572 573
+normal 591 594 596 598 602
+normal 593 595
+normal 599 609
+normal 600 601
+normal 603 604
+normal 605-607
+normal 608 610 611
+normal 612-614
+normal 615 617
+normal 618 619 622
+normal 620 621 623
+normal 624 625 627
+normal 628-633
+normal 634 636
+normal 635 637 640
+normal 638 642
+normal 639 641
+normal 643 644
+normal 645 710 714
+normal 646-648
+normal 649 650 652
+normal 651 653 656 661
+normal 654 655
+normal 657 660
+normal 658 659 662
+normal 663-665
+normal 666 667 669
+normal 668 670 673
+normal 671 672 676
+normal 674 675 680
+normal 677-679
+normal 681-684
+normal 685-687
+normal 688-691
+normal 692 693
+normal 694-697
+normal 698-702 706
+normal 703-705 711
+normal 707-709 713 715
+normal 716-719 721
+normal 720 722-731
+normal 732-735
+normal 736 737 740
+normal 738 739
+normal 741-743
+normal 744 745 750
+normal 746-749
+normal 751-754
+normal 755-757 761
+normal 758-760 762 763
+normal 764-766 768
+normal 767 769 770 772
+normal 771 773 774
+normal 778-780
+normal 782 783
+normal 784 787 788
+normal 785 786 795
+normal 789-791
+normal 792 799 800
+normal 793 794 796
+normal 797 798
+normal 801 803 804
+normal 802 807 808
+normal 805 806 809
+normal 810 816
+normal 811 812 814
+normal 815 817
+normal 818-820
+normal 821 824
+normal 822 823 827
+normal 825 826 828
+normal 829-832
+normal 833 835 839
+normal 834 836-838 840-842 847
+normal 843-846 848-856
+normal 858-860
+normal 862 863 865
+normal 864 866 867 869
+normal 868 870-872
+normal 876-878
+normal 879-882 884
+normal 883 885-887 889
+normal 888 890-892 895
+normal 893 894 896-901 903
+normal 902 904-908 910-912
+normal 909 913-915 920
+normal 916-919
+normal 921-924
+normal 925-927
+normal 928-930 933
+normal 931 932 934 937
+normal 935 936 939 940 944
+normal 938 941 945
+normal 942 943 946 947
+normal 948-950 952
+normal 951 953 954 957
+normal 955 956 960
+normal 961-964 967
+normal 965 966 968
+normal 969-972 974 976
+normal 973 975 979
+normal 977 978 980 983
+normal 981 982 985 988
+normal 984 986 989 990 992
+normal 987 991 993 994
+normal 995 997
+normal 996 998
+normal 999 1003
+normal 1000 1001
+normal 1004-1006 1008
+normal 1007 1009 1010
+normal 1011-1014
+normal 1015-1017 1021 1022
+normal 1018-1020 1023-1030
+normal 1031-1038
+normal 1039-1041
+normal 1042 1044
+normal 1043 1047 1049
+normal 1045 1046 1048 1050 1052 1053
+normal 1051 1054 1056 1057
+normal 1058-1061 1063
+normal 1064-1068
+normal 1069 1070 1072
+normal 1071 1073 1074 1076
+normal 1075 1077-1080 1082
+normal 1081 1083 1084 1086
+normal 1085 1087-1089
+normal 1090-1093
+normal 1094-1096 1098
+normal 1097 1099 1102
+normal 1101 1103-1106
+normal 1108-1111
+normal 1115-1117
+normal 1118 1119

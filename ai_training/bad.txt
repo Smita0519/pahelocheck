@@ -1,0 +1,38 @@
+# AI-06: photos left out, with the reason. Checked by eye in grids of 30.
+# exact copies of another photo (same file)
+jaundice (187).jpg
+jaundice (188).jpg
+jaundice (189).jpg
+normal (712).jpg
+normal (1107).jpg
+# too blurry
+jaundice (129).jpg
+normal (1100).jpg
+# clothes or blankets, almost no bare body skin
+normal (558).jpg
+normal (564).jpg
+normal (566).jpg
+normal (567).jpg
+normal (568).jpg
+normal (570).jpg
+normal (575).jpg
+normal (576).jpg
+normal (776).jpg
+normal (777).jpg
+normal (781).jpg
+normal (958).jpg
+normal (959).jpg
+# the same baby is in BOTH folders, so the label can't be trusted: baby A
+jaundice (64).jpg
+jaundice (174).jpg
+jaundice (175).jpg
+normal (857).jpg
+normal (861).jpg
+normal (1112).jpg
+normal (1113).jpg
+# the same baby is in BOTH folders: baby B
+jaundice (1).jpg
+jaundice (2).jpg
+normal (873).jpg
+normal (874).jpg
+normal (875).jpg
