@@ -1,5 +1,8 @@
 # ai_training
 
+**The new model is in `skin_model/`.** The files below made the model the app uses today, and
+the new one still needs some of them (`common.py`, `crop_tool.py`, `crop_points.csv`, `labels_split.csv`).
+
 Code that trains the jaundice model. **The baby photos are not here and must never be pushed.**
 They live in `pahelocheck_data` in your user folder (or wherever `PAHENLO_DATA` points):
 
