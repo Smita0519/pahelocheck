@@ -1,4 +1,7 @@
-"""AI-12: train MobileNetV3.  Run: python train.py [check fold, default 0]"""
+"""AI-12, AI-19, AI-20: train MobileNetV3.  Run: python train.py [check fold] [crops]
+
+crops: quick = middle of the photo (version 1), skin = careful crops only,
+       both = learn from both, but always check on the careful crops (version 2)"""
 import sys
 
 import keras
@@ -6,19 +9,31 @@ import numpy as np
 import pandas as pd
 from keras import layers
 
-from common import HERE, RUNS, crop_path
+from common import CROPS, HERE, QUICK, RUNS, crop_path
 from prepare import open_photo
 
 FOLD = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+KIND = sys.argv[2] if len(sys.argv) > 2 else "both"
 keras.utils.set_random_seed(42)
 RUNS.mkdir(parents=True, exist_ok=True)
 
 data = pd.read_csv(HERE / "labels_split.csv")
 data = data[data.fold >= 0]                     # the locked photos are never loaded
-X = np.array([np.array(open_photo(crop_path(f))) for f in data.file], dtype="float32")
+
+
+def load(folder):
+    return np.array([np.array(open_photo(crop_path(f, folder))) for f in data.file],
+                    dtype="float32")
+
+
+X = load(QUICK if KIND == "quick" else CROPS)
 y = data.label.values.astype("float32")
 check = (data.fold == FOLD).values              # this fold checks the model
 train = ~check                                  # the other four teach it
+X_teach, y_teach = X[train], y[train]
+if KIND == "both":
+    X_teach = np.concatenate([X_teach, load(QUICK)[train]])
+    y_teach = np.concatenate([y_teach, y_teach])
 
 base = keras.applications.MobileNetV3Small(
     include_top=False, weights="imagenet", input_shape=(224, 224, 3))
@@ -43,7 +58,7 @@ def teach(speed, epochs):
                                          restore_best_weights=True)
     model.compile(keras.optimizers.Adam(speed), "binary_crossentropy",
                   metrics=[keras.metrics.AUC(name="auc")])
-    model.fit(X[train], y[train], validation_data=(X[check], y[check]),
+    model.fit(X_teach, y_teach, validation_data=(X[check], y[check]),
               epochs=epochs, batch_size=32, class_weight=weights,
               callbacks=[stop], verbose=2)
 
@@ -55,6 +70,8 @@ for i, layer in enumerate(base.layers):
         layer.trainable = False
 teach(1e-5, 10)                                 # much smaller steps
 
-name = "jaundice" if FOLD == 0 else f"jaundice_fold{FOLD}"
+name = f"{KIND}_fold{FOLD}"
 model.save(RUNS / f"{name}.keras")
+np.savez(RUNS / f"{name}.npz", photo=data.file[check].tolist(), label=y[check],
+         score=model.predict(X[check], verbose=0)[:, 0])
 print("saved", RUNS / f"{name}.keras")
