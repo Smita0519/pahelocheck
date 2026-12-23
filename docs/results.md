@@ -143,3 +143,25 @@ Cut-offs now come from all 5 folds (153 jaundiced, 429 normal): low 0.31, high 0
 
 Why it is hard to go further: another study on the same photos (mdpi.com/2504-4990/7/4/136) reports
 accuracy 0.78 and recall 0.75. It says staff labelled the babies by looking, not with a blood test.
+
+# New model: skin colour and parents' answers
+
+Trained on 596 babies from the NeoJaundice photos, which have real blood test results.
+It needs only a phone photo, the baby's age and whether the baby was born early. It is in
+`ai_training/skin_model/` and is **not in the app yet**.
+
+Tested once on 149 other babies, 447 photos, without the colour card:
+
+| | Result |
+|---|---|
+| AUC | 0.863 |
+| Jaundiced photos caught (12.9 or more) | 174 of 177 |
+| High jaundice caught (15 or more) | 118 of 120 |
+| Not jaundiced and cleared | 123 of 270 |
+| Under 8 and cleared | 97 of 132 |
+
+We also trained MobileNetV3 on these photos. It scored 0.801 with the answers, and the simple model
+0.849, so we kept the simple one.
+
+Still weak: more than half of the babies below 12.9 get YELLOW or RED. No Nepali babies were tested.
+Darker skin was only simulated, and yellow bulbs still cause false alarms.
