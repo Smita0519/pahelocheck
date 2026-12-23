@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.jpg
+.env
+
+# baby photos and training output never go to GitHub
+*.jpeg
+*.JPG
+*.rar
+*.zip
+crops/
+crops_v1/
+*.keras
+*.npy
