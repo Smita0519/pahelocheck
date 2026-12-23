@@ -1,4 +1,4 @@
-"""AI-13, part 2: choose the low and high lines from the small model's check scores."""
+"""AI-13, part 2: choose the low and high lines from the check scores of all 5 folds."""
 import json
 
 import numpy as np

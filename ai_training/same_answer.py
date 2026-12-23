@@ -32,7 +32,7 @@ def as_app_photo(name):
 if __name__ == "__main__":
     data = pd.read_csv(HERE / "labels_split.csv")
     data = data[data.fold == 0]
-    notebook = np.load(RUNS / "check_scores.npy")
+    notebook = np.load(RUNS / "server_scores.npy")
     server = [check_and_score(as_app_photo(f)) for f in data.file]
     diff = [abs(s["score"] - n) for s, n in zip(server, notebook) if s["score"] is not None]
     print("scored", len(diff), "of", len(data), "biggest difference", round(max(diff), 4))

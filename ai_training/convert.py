@@ -38,8 +38,7 @@ data = data[data.fold == FOLD]
 X = np.array([np.array(open_photo(crop_path(f))) for f in data.file], dtype="float32")
 big = model.predict(X, verbose=0)[:, 0]
 tiny = np.array([small(x) for x in X])
-np.save(RUNS / "check_scores.npy", tiny)
-np.save(RUNS / "check_labels.npy", data.label.values)
+np.save(RUNS / "small_scores.npy", tiny)
 print("size", round((AI / "jaundice.tflite").stat().st_size / 1e6, 2), "MB")
 print("biggest score difference, big against small:", abs(big - tiny).max().round(3))
 print("check AUC  big", round(roc_auc_score(data.label, big), 3),
