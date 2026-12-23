@@ -10,9 +10,9 @@ The orange box is the program's guess at the best bare skin.
   Esc           stop. Start again later and it continues where you stopped.
 
 python crop_tool.py --auto  saves the guess for every photo without a crop yet.
-Names in recrop.txt are left out, because the guess was checked by eye and is wrong.
+crop_points.csv holds hand-picked points for photos where the guess was wrong.
 
-Crops go to crops_careful/ beside crops/. The old crops are not changed.
+Crops go to crops/. The quick crops in crops_v1/ are not changed.
 """
 import sys
 import tkinter as tk
@@ -26,7 +26,9 @@ from PIL import ImageTk
 from common import DATA, HERE, crop_path, photo_path
 from prepare import open_photo
 
-OUT = DATA / "crops_careful"
+OUT = DATA / "crops"
+POINTS = {r.file: (r.x, r.y, r.part)
+          for r in pd.read_csv(HERE / "crop_points.csv").itertuples()}
 VIEW = 800                      # size of the photo on the screen
 
 
@@ -57,7 +59,8 @@ def save_crop(img, x, y, part, name):
 
 def auto(name):
     img = open_photo(photo_path(name))
-    save_crop(img, *guess(img), 0.25, name)
+    x, y, part = POINTS.get(name) or (*guess(img), 0.25)
+    save_crop(img, x, y, part, name)
 
 
 class App:
@@ -119,10 +122,8 @@ if __name__ == "__main__":
     left = [f for f in names if not crop_path(f, OUT).exists()]
     print(len(names) - len(left), "done,", len(left), "left")
     if "--auto" in sys.argv:
-        wrong = HERE / "recrop.txt"
-        skip = set(wrong.read_text().splitlines()) if wrong.exists() else set()
         with ThreadPoolExecutor(4) as pool:
-            list(pool.map(auto, [f for f in left if f not in skip]))
+            list(pool.map(auto, left))
     elif left:
         window = tk.Tk()
         App(window, left)

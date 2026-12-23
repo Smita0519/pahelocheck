@@ -6,7 +6,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 AI = HERE.parent / "backend" / "ai"
 DATA = Path(os.environ.get("PAHENLO_DATA", Path.home() / "pahelocheck_data"))
-CROPS = DATA / "crops"
+CROPS = DATA / "crops"         # careful crops, skin only
+QUICK = DATA / "crops_v1"      # quick crops from the middle of the photo
 RUNS = DATA / "runs"          # models and scores that are not pushed
 
 sys.path.insert(0, str(AI))   # so everyone uses the one prepare.py
