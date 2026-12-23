@@ -8,7 +8,8 @@ from ai_edge_litert.interpreter import Interpreter
 
 from ai.prepare import crop_box, open_photo, photo_problem
 
-MODEL_NAME = "mobilenet-v1"             # change to v2, final ...
+# v2 = our second trained version. The network itself is MobileNetV3-Small.
+MODEL_NAME = "mobilenet-v2"
 net = Interpreter(str(Path(__file__).parent / "jaundice.tflite"))
 net.allocate_tensors()
 IN = net.get_input_details()[0]["index"]

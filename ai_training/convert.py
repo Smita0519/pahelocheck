@@ -1,4 +1,7 @@
-"""AI-13, part 1: shrink the model, then score the check photos with the small file."""
+"""AI-13, AI-24: shrink the model, then score the check photos with the small file.
+Run: python convert.py [model name, default both_fold0]"""
+import sys
+
 import keras
 import numpy as np
 import pandas as pd
@@ -9,7 +12,9 @@ from sklearn.metrics import roc_auc_score
 from common import AI, HERE, RUNS, crop_path
 from prepare import open_photo
 
-model = keras.models.load_model(RUNS / "jaundice.keras")
+NAME = sys.argv[1] if len(sys.argv) > 1 else "both_fold0"
+FOLD = int(NAME[-1])
+model = keras.models.load_model(RUNS / f"{NAME}.keras")
 converter = tf.lite.TFLiteConverter.from_keras_model(model)
 # Half precision (16-bit). Plain 8-bit moved one check score by 0.59, so it is not used.
 converter.optimizations = [tf.lite.Optimize.DEFAULT]
@@ -29,7 +34,7 @@ def small(x):
 
 
 data = pd.read_csv(HERE / "labels_split.csv")
-data = data[data.fold == 0]
+data = data[data.fold == FOLD]
 X = np.array([np.array(open_photo(crop_path(f))) for f in data.file], dtype="float32")
 big = model.predict(X, verbose=0)[:, 0]
 tiny = np.array([small(x) for x in X])
