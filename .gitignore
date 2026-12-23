@@ -12,3 +12,4 @@ crops/
 crops_*/
 *.keras
 *.npy
+locked_results.csv
