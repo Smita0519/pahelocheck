@@ -62,11 +62,55 @@ Trained on folds 1 to 4, checked on fold 0 only (31 jaundiced, 85 normal).
 | high | 0.66 | RED for 19 of 31 jaundiced and 4 of 85 normal |
 
 - These numbers are a little too kind: fold 0 also chose when to stop training and where the lines go.
-- With these lines, 59 of 85 normal check photos get YELLOW or RED. Version 2 needs to improve this.
+- With these lines, 59 of 85 normal check photos get YELLOW or RED. See Day 2 for version 2.
 - The model file uses 16-bit numbers (1.95 MB). The 8-bit version moved one score by 0.59.
 
-## Known problem: the model may use the background
+# Day 2
 
-Many jaundiced babies wear a light-treatment eye mask, and few normal babies do. The quick centre
-crops still show masks, nappies and sheets, so the model may partly learn those and not the skin.
-Careful skin-only crops (AI-16, AI-17) and the heatmaps (AI-23) are how we find out.
+## Careful crops (AI-17, AI-18)
+
+All 728 photos now have a crop of bare skin. The crop tool found the skin in 622 photos.
+For the other 106 the spot was picked by eye and saved in `ai_training/crop_points.csv`.
+
+## Five folds, all checked on skin crops (AI-18 to AI-20)
+
+| AUC | Fold 0 | 1 | 2 | 3 | 4 | Average | Worst |
+|---|---|---|---|---|---|---|---|
+| Simple colour model | 0.701 | 0.837 | 0.853 | 0.713 | 0.704 | 0.762 | 0.701 |
+| Version 1 (trained on quick crops) | 0.829 | 0.673 | 0.771 | 0.783 | 0.738 | 0.759 | 0.673 |
+| Trained on skin crops only | 0.761 | 0.758 | 0.760 | 0.818 | 0.767 | 0.773 | 0.758 |
+| **Version 2 (trained on both)** | 0.825 | 0.774 | 0.779 | 0.845 | 0.783 | **0.801** | **0.774** |
+
+- Version 2 is the best, but only a little better than the simple colour model. The colour model wins on folds 1 and 2.
+- On fold 0, version 1 scored 0.888 on quick crops but 0.829 on skin only. It was using the background a bit.
+- Fold numbers are a little too kind, because each check fold also chose when to stop training.
+
+## Final cut-offs (AI-24)
+
+The server uses the fold 0 model. Fold 0 check photos: 31 jaundiced, 85 normal. Small file AUC 0.828.
+
+| Line | Value | Result |
+|---|---|---|
+| low | 0.33 | caught 30 of 31 jaundiced, cleared only 28 of 85 normal |
+| high | 0.77 | RED for 12 of 31 jaundiced and 4 of 85 normal |
+
+57 of 85 normal photos still get YELLOW or RED. That is the price of missing very few jaundiced babies.
+
+## Photo checks (AI-21, not finished)
+
+The blur line was 40 and rejected 16 of 58 good close-up skin photos. It is now 15 and rejects 7 of 58.
+Still to do: test with 20 real phone photos (`photo_check.py`).
+
+## Light test (AI-22)
+
+Not done yet. Needs photos of the same adult hand in three kinds of light.
+
+## Where the model looks (AI-23)
+
+Looked at 20 check photos, including the biggest mistakes. The model often looks at the edges and
+corners of the crop and not the middle of the skin. So it has not fully learned skin colour.
+
+## Same-answer test (AI-25)
+
+104 check photos went through the server code and the training code. Biggest difference: 0.0.
+The other 12 were stopped by the blur check.
