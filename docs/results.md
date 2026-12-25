@@ -170,3 +170,13 @@ We also trained MobileNetV3 on these photos. It scored 0.801 with the answers, a
 
 Still weak: more than half of the babies below 12.9 get YELLOW or RED. No Nepali babies were tested.
 Darker skin was only simulated, and yellow bulbs still cause false alarms.
+
+**Blur check:** close-up skin is smooth, so the old limit of 5 refused all 300 skin-only training photos
+we tried. It is now 1.2, which accepts them and still refuses strongly blurred close-ups. The
+results above do not change, because no photo was refused in that test.
+
+## Limits
+
+- The training photos come from one hospital in China. No Nepali babies were tested.
+- Darker skin and different light were only simulated. Real phone photos are not tested yet.
+- It is a screening demo, not a diagnosis. No health worker has approved it.
