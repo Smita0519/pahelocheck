@@ -22,6 +22,7 @@ class PreviewScreen extends StatefulWidget {
 class _PreviewScreenState extends State<PreviewScreen> {
   // width divided by height of the photo, needed to place the box
   late final Future<double> ratio = readRatio();
+  bool busy = false;
 
   Future<double> readRatio() async {
     final bytes = await File(widget.photoPath).readAsBytes();
@@ -29,21 +30,29 @@ class _PreviewScreenState extends State<PreviewScreen> {
     return image.width / image.height;
   }
 
-    bool busy = false;
-
   Future<void> use() async {
     if (busy) return; // ignore double taps
-    busy = true;
-    final answer = await screen(
-      photoPath: widget.photoPath,
-      ageHours: widget.ageHours,
-      premature: widget.premature,
-      dangerSigns: [],
-    );
-    busy = false;
-    if (!mounted) return;
-    Navigator.push(context,
-        MaterialPageRoute(builder: (_) => ResultScreen(answer: answer)));
+    setState(() => busy = true);
+    try {
+      final answer = await screen(
+        photoPath: widget.photoPath,
+        ageHours: widget.ageHours,
+        premature: widget.premature,
+        dangerSigns: [],
+      );
+      if (!mounted) return;
+      Navigator.push(context,
+          MaterialPageRoute(builder: (_) => ResultScreen(answer: answer)));
+    } catch (e) {
+      debugPrint('$e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('सर्भरसँग जोडिन सकिएन। फेरि प्रयास गर्नुहोस्। '
+            'चिन्ता लागे स्वास्थ्य चौकीमा जानुहोस्।'),
+      ));
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   @override
@@ -105,8 +114,10 @@ class _PreviewScreenState extends State<PreviewScreen> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child:
-                        FilledButton(onPressed: use, child: const Text('Use')),
+                    child: FilledButton(
+                      onPressed: busy ? null : use,
+                      child: Text(busy ? 'Checking...' : 'Use'),
+                    ),
                   ),
                 ],
               ),

@@ -1,24 +1,28 @@
-// Change to false on Day 2, when the real server is ready
-const bool useFake = true;
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
-int _next = 0;
-
-const List<Map<String, dynamic>> _samples = [
-  {'result': 'GREEN', 'score': 0.12, 'reasons': [], 'retake': null},
-  {'result': 'YELLOW', 'score': 0.62, 'reasons': ['jaundice_score'], 'retake': null},
-  {'result': 'RED', 'score': 0.91, 'reasons': ['high_score'], 'retake': null},
-  {'result': null, 'score': null, 'reasons': [], 'retake': 'too_dark'},
-];
+// Change this to your laptop's IP. Keep http:// and :8000.
+const String serverUrl = 'http://127.0.0.1:8000';
 
 Future<Map<String, dynamic>> screen({
-  String? photoPath,
+  required String photoPath,
   required int ageHours,
   required bool premature,
   required List<String> dangerSigns,
 }) async {
-  if (useFake) {
-    await Future.delayed(const Duration(seconds: 1));
-    return _samples[_next++ % _samples.length]; // one after another
+  final request = http.MultipartRequest('POST', Uri.parse('$serverUrl/screen'))
+    ..fields['age_hours'] = '$ageHours'
+    ..fields['premature'] = '$premature'
+    ..fields['danger_signs'] = dangerSigns.join(',')
+    ..files.add(await http.MultipartFile.fromPath('photo', photoPath));
+
+  final response = await request
+      .send()
+      .then(http.Response.fromStream)
+      .timeout(const Duration(seconds: 30));
+
+  if (response.statusCode != 200) {
+    throw Exception('Server error ${response.statusCode}: ${response.body}');
   }
-  throw UnimplementedError('The real request comes on Day 2');
+  return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
 }

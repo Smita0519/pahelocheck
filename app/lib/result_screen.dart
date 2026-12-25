@@ -1,9 +1,10 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
 const _results = {
-  'GREEN': (Colors.green, 'पहेँलोपनको संकेत देखिएन। भोलि फेरि जाँच गर्नुहोस्।'),
-  'YELLOW': (Colors.yellow, 'आजै स्वास्थ्य संस्था जानुहोस्।'),
-  'RED': (Colors.red, 'अहिले नै अस्पताल जानुहोस्।'),
+  'GREEN': (Colors.green, 'फोटोमा बच्चाको छाला धेरै पहेँलो देखिएन। तर यो पक्का जाँच होइन। बच्चाको आँखा, हत्केला वा पैताला पहेँलो देखिए, वा बच्चाले दूध खान छाडे भने स्वास्थ्यकर्मीलाई देखाउनुहोस्। चिन्ता लागे स्वास्थ्य चौकीमा जानुहोस्।'),
+  'YELLOW': (Colors.yellow, 'पहेँलोपनको सम्भावना देखियो। आजै नजिकको स्वास्थ्य चौकी वा स्वास्थ्यकर्मीलाई देखाउनुहोस्। बच्चालाई दूध खुवाउन नछाड्नुहोस्।'),
+  'RED': (Colors.red, 'यो जोखिमपूर्ण हुन सक्छ। ढिलो नगरी बच्चालाई नजिकको अस्पताल लैजानुहोस्।'),
 };
 
 const _retakes = {
@@ -21,14 +22,40 @@ const _reasons = {
   'premature': 'Baby was born early',
 };
 
-class ResultScreen extends StatelessWidget {
+class ResultScreen extends StatefulWidget {
   const ResultScreen({super.key, required this.answer});
 
   final Map<String, dynamic> answer;
 
   @override
+  State<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends State<ResultScreen> {
+  final player = AudioPlayer();
+
+  @override
+  void initState() {
+    super.initState();
+    play();
+  }
+
+  @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
+  }
+
+  Future<void> play() async {
+    final String? result = widget.answer['result'];
+    final name = result?.toLowerCase() ?? 'retake';
+    await player.stop();
+    await player.play(AssetSource('audio/$name.mp3'));
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final String? result = answer['result'];
+    final String? result = widget.answer['result'];
     if (result == null) return retake(context);
 
     final (colour, message) = _results[result]!;
@@ -47,12 +74,20 @@ class ResultScreen extends StatelessWidget {
             const SizedBox(height: 24),
             Text(message, textAlign: TextAlign.center, style: style(30)),
             const SizedBox(height: 24),
-            for (final r in answer['reasons'] as List)
+                        for (final r in widget.answer['reasons'] as List)
               Text(_reasons[r] ?? '',
                   textAlign: TextAlign.center, style: style(18)),
+            const SizedBox(height: 24),
+            FilledButton.tonalIcon(
+              onPressed: play,
+              icon: const Icon(Icons.volume_up),
+              label: const Text('फेरि सुन्नुहोस्'),
+            ),
             const SizedBox(height: 32),
-            Text('यो जाँच मात्र हो, रोगको निदान होइन।',
-                textAlign: TextAlign.center, style: style(16)),
+            Text(
+                'यो डेमो प्रोटोटाइप हो, वास्तविक बच्चाका लागि होइन। यसले जाँच गर्न सहयोग गर्छ, निदान गर्दैन।',
+                textAlign: TextAlign.center,
+                style: style(16)),
           ],
         ),
       ),
@@ -66,7 +101,7 @@ class ResultScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(_retakes[answer['retake']] ?? '',
+            Text(_retakes[widget.answer['retake']] ?? '',
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 26)),
             const SizedBox(height: 24),
