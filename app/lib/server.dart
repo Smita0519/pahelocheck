@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 // Change this to your laptop's IP. Keep http:// and :8000.
-const String serverUrl = 'http://127.0.0.1:8000';
+const String serverUrl = 'https://pahelocheck.onrender.com';
 
 Future<Map<String, dynamic>> screen({
   required String photoPath,
@@ -19,7 +19,7 @@ Future<Map<String, dynamic>> screen({
   final response = await request
       .send()
       .then(http.Response.fromStream)
-      .timeout(const Duration(seconds: 30));
+      .timeout(const Duration(seconds: 90));
 
   if (response.statusCode != 200) {
     throw Exception('Server error ${response.statusCode}: ${response.body}');
