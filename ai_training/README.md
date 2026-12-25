@@ -1,39 +1,33 @@
 # ai_training
 
-**Our server uses the model made in `skin_model/`.** The files below are from our first try with
-MobileNetV3. We keep them to show how we got here, and because the new model still needs
-`common.py`, `crop_tool.py`, `crop_points.csv` and `labels_split.csv`.
+Code behind the jaundice model that our server uses. The model itself is in `backend/ai/`.
 
-Code that trains the jaundice models. **The baby photos are not here and must never be pushed.**
-They live in `pahelocheck_data` in your user folder (or wherever `PAHENLO_DATA` points):
+**The baby photos are not here and must never be pushed.** They live in `pahelocheck_data` in your
+user folder:
 
-    pahelocheck_data/raw/normal/normal/*.jpg
+    pahelocheck_data/neojaundice/NeoJaundice/      photos with blood test results, used for the model
+    pahelocheck_data/raw/normal/normal/*.jpg       photos used only to tell skin from cloth
     pahelocheck_data/raw/jaundice/jaundice/*.jpg
 
-Photos: NJN dataset, https://zenodo.org/records/7825810 (CC BY 4.0).
-
-## Run it, in this order, from this folder
+## Set up, from this folder
 
     py -3.12 -m venv .venv
     .venv\Scripts\activate
     pip install -r requirements.txt
 
-| Command | Task | Makes |
-|---|---|---|
-| `python make_grids.py %USERPROFILE%\pahelocheck_data` | AI-06 | grids to look at |
-| edit `bad.txt` and `groups.txt` | AI-06, AI-08 | photos to leave out, same-baby groups |
-| `python make_labels.py` | AI-07, AI-08 | `labels.csv` |
-| `python split.py` | AI-09 | `labels_split.csv`, fold -1 is the locked test |
-| `python make_crops.py` | AI-10 | `crops_v1/`, quick crops from the middle |
-| `python crop_tool.py --auto` | AI-16, AI-17 | `crops/`, careful skin crops |
-| `python baseline.py` | AI-11, AI-18 | simple colour model scores |
-| `python train.py 0` | AI-12, AI-19 | the model, checked on fold 0. Use 0 to 4 for AI-20 |
-| `python heatmap.py` | AI-23 | where the model looks |
-| `python compare.py both` | AI-20 | scores on all 5 folds |
-| `python photo_check.py` | AI-21, AI-22 | checks your own phone photos |
+## Files
 
-**Version names:** the network is always MobileNetV3-Small. `mobilenet-v1` and `mobilenet-v2`
-are only our first and second trained versions of it.
+| File | What it does |
+|---|---|
+| `skin_model/` | trains and tests the model, see its README |
+| `make_grids.py` | shows all photos in grids, to look through them |
+| `bad.txt`, `groups.txt` | photos we left out, and photos of the same baby |
+| `make_labels.py` | makes `labels.csv` |
+| `split.py` | makes `labels_split.csv`, fold -1 is kept apart |
+| `crop_tool.py`, `crop_points.csv` | cuts out bare skin. Run `python crop_tool.py --auto` |
+| `photo_check.py` | checks your own phone photos |
+| `common.py` | folder paths used by the other files |
 
-`prepare.py` is only in `backend/ai/`, so training and the server prepare photos the same way.
-Do not run any model on fold -1 before Day 3 (AI-28).
+We first tried MobileNetV3. It is not used now, but its results are in `docs/results.md`.
+
+Photos: NeoJaundice (figshare 22302559, CC0) and NJN (zenodo.org/records/7825810, CC BY 4.0).
