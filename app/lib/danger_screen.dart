@@ -4,14 +4,14 @@ import 'result_screen.dart';
 
 // code (sent to the server) : label (shown to the parent)
 const Map<String, String> signs = {
-  'not_feeding': 'Not feeding well',
-  'fits': 'Fits (convulsions)',
-  'fast_breathing': 'Fast breathing',
-  'chest_pulling_in': 'Chest pulling in',
-  'hardly_moving': 'Hardly moving',
-  'very_sleepy': 'Very sleepy',
-  'too_hot_or_cold': 'Too hot or too cold',
-  'yellow_palms_or_soles': 'Yellow palms or soles',
+  'not_feeding': 'दूध राम्ररी चुस्दैन वा खान छाडेको छ',
+  'fits': 'काम छुटेको छ (हातखुट्टा झट्का हान्ने वा अररो हुने)',
+  'fast_breathing': 'छिटो-छिटो सास फेर्छ',
+  'chest_pulling_in': 'सास फेर्दा कोखा वा छाती भित्र धस्सिन्छ',
+  'hardly_moving': 'हातखुट्टा धेरै कम चलाउँछ वा चलाउँदैन',
+  'very_sleepy': 'धेरै सुत्छ, उठाउन गाह्रो हुन्छ',
+  'too_hot_or_cold': 'जिउ धेरै तातो वा धेरै चिसो छ',
+  'yellow_palms_or_soles': 'हत्केला वा पैताला पहेँलो छ',
 };
 
 class DangerScreen extends StatefulWidget {
@@ -37,7 +37,7 @@ class _DangerScreenState extends State<DangerScreen> {
         builder: (_) => danger
                         ? const ResultScreen(answer: {
                 'result': 'RED',
-                'reasons': ['danger_sign'],
+                'reasons': ['खतराका लक्षण'],
               })
             : PhotoScreen(
                 ageHours: widget.ageHours, premature: widget.premature),
@@ -48,11 +48,11 @@ class _DangerScreenState extends State<DangerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Danger signs')),
+      appBar: AppBar(title: const Text('खतराका लक्षण')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Does the baby have any of these?',
+          const Text('के बच्चाले यी मध्ये कुनै लक्षणहरू देखाएको छ?',
               style: TextStyle(fontSize: 20)),
           for (final entry in signs.entries)
             CheckboxListTile(
@@ -69,7 +69,7 @@ class _DangerScreenState extends State<DangerScreen> {
               }),
             ),
           CheckboxListTile(
-            title: const Text('None of these'),
+            title: const Text('यीमध्ये कुनै पनि छैन'),
             value: none,
             controlAffinity: ListTileControlAffinity.leading,
             onChanged: (v) => setState(() {
@@ -79,7 +79,7 @@ class _DangerScreenState extends State<DangerScreen> {
           ),
           FilledButton(
             onPressed: ticked.isNotEmpty || none ? next : null,
-            child: const Text('Next', style: TextStyle(fontSize: 20)),
+            child: const Text('अगाडि बढ्नुहोस्', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),

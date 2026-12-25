@@ -14,20 +14,20 @@ class _ConsentScreenState extends State<ConsentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Consent')),
+      appBar: AppBar(title: const Text('सहमति')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'The photo of your baby is sent to a server for checking. '
-              'Our code does not store it.',
+              'तपाईंको बच्चाको फोटो जाँचका लागि सर्भरमा पठाइन्छ। '
+              'हाम्रो कोडले फोटो सुरक्षित गरेर राख्दैन।',
               style: TextStyle(fontSize: 20),
             ),
             const SizedBox(height: 24),
             CheckboxListTile(
-              title: const Text('I agree'),
+              title: const Text('म सहमत छु'),
               value: agreed,
               onChanged: (value) => setState(() => agreed = value ?? false),
               controlAffinity: ListTileControlAffinity.leading,
@@ -43,7 +43,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
                         ),
                       )
                   : null,
-              child: const Text('Continue', style: TextStyle(fontSize: 20)),
+              child: const Text('अगाडि बढ्नुहोस्', style: TextStyle(fontSize: 20)),
             ),
           ],
         ),

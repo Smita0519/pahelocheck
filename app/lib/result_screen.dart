@@ -15,11 +15,11 @@ const _retakes = {
 };
 
 const _reasons = {
-  'danger_sign': 'A danger sign was ticked',
-  'high_score': 'Strong signs of yellowing in the photo',
-  'jaundice_score': 'Possible yellowing in the photo',
-  'under_24_hours': 'Baby is under 24 hours old',
-  'premature': 'Baby was born early',
+  'danger_sign': 'खतराको लक्षण देखिएको छ',
+  'high_score': 'फोटोमा पहेँलोपन धेरै देखियो',
+  'jaundice_score': 'फोटोमा पहेँलोपन देखिन सक्छ',
+  'under_24_hours': 'बच्चा जन्मेको २४ घण्टा पुगेको छैन',
+  'premature': 'बच्चा समय नपुगी जन्मेको हो',
 };
 
 class ResultScreen extends StatefulWidget {
@@ -70,7 +70,7 @@ class _ResultScreenState extends State<ResultScreen> {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 48),
-            Text(result, textAlign: TextAlign.center, style: style(48)),
+            Text(const {'GREEN': 'हरियो', 'YELLOW': 'पहेँलो', 'RED': 'रातो'}[result]!, textAlign: TextAlign.center, style: style(48)),
             const SizedBox(height: 24),
             Text(message, textAlign: TextAlign.center, style: style(30)),
             const SizedBox(height: 24),
@@ -82,6 +82,13 @@ class _ResultScreenState extends State<ResultScreen> {
               onPressed: play,
               icon: const Icon(Icons.volume_up),
               label: const Text('फेरि सुन्नुहोस्'),
+            ),
+                        const SizedBox(height: 12),
+            FilledButton.tonal(
+              // back to Home, so age, ticks and photo are cleared
+              onPressed: () =>
+                  Navigator.of(context).popUntil((route) => route.isFirst),
+              child: const Text('नयाँ जाँच सुरु गर्नुहोस्'),
             ),
             const SizedBox(height: 32),
             Text(
@@ -110,7 +117,7 @@ class _ResultScreenState extends State<ResultScreen> {
               onPressed: () => Navigator.of(context)
                 ..pop()
                 ..pop(),
-              child: const Text('Take again'),
+              child: const Text('फेरि खिच्नुहोस्'),
             ),
           ],
         ),

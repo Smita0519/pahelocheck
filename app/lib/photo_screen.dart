@@ -24,13 +24,13 @@ class PhotoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const tips = [
-      'Use daylight near a window.',
-      'Do not use flash.',
-      'Turn off yellow bulbs.',
-      'Photograph bare skin of the chest or forehead.',
+      'झ्याल नजिकै दिनको उज्यालोमा खिच्नुहोस्।',
+      'फ्ल्यास प्रयोग नगर्नुहोस्।',
+      'पहेँलो बत्ती निभाउनुहोस्।',
+      'छाती वा निधारको खुला छालाको फोटो खिच्नुहोस्।',
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Photo tips')),
+      appBar: AppBar(title: const Text('फोटो खिच्ने तरिका')),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -43,13 +43,13 @@ class PhotoScreen extends StatelessWidget {
           FilledButton.icon(
             onPressed: () => pick(context, ImageSource.camera),
             icon: const Icon(Icons.camera_alt),
-            label: const Text('Take photo'),
+            label: const Text('फोटो खिच्नुहोस्'),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: () => pick(context, ImageSource.gallery),
             icon: const Icon(Icons.photo_library),
-            label: const Text('Choose from gallery'),
+            label: const Text('ग्यालरीबाट छान्नुहोस्'),
           ),
         ],
       ),

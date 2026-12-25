@@ -46,9 +46,11 @@ class _PreviewScreenState extends State<PreviewScreen> {
     } catch (e) {
       debugPrint('$e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('सर्भरसँग जोडिन सकिएन। फेरि प्रयास गर्नुहोस्। '
-            'चिन्ता लागे स्वास्थ्य चौकीमा जानुहोस्।'),
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        duration: const Duration(seconds: 30),
+        content: const Text('इन्टरनेट छैन वा सर्भरसँग जोडिन सकिएन। '
+            'शिशुको चिन्ता छ भने स्वास्थ्य संस्था जानुहोस्।'),
+        action: SnackBarAction(label: 'फेरि प्रयास', onPressed: use),
       ));
     } finally {
       if (mounted) setState(() => busy = false);
@@ -58,7 +60,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Preview')),
+      appBar: AppBar(title: const Text('फोटो जाँच्नुहोस्')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -101,7 +103,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              const Text('Is the box full of skin?',
+              const Text('के बाकसभित्र छाला मात्र देखिन्छ?',
                   style: TextStyle(fontSize: 20)),
               const SizedBox(height: 12),
               Row(
@@ -109,14 +111,14 @@ class _PreviewScreenState extends State<PreviewScreen> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Take again'),
+                      child: const Text('फेरि खिच्नुहोस्'),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: FilledButton(
                       onPressed: busy ? null : use,
-                      child: Text(busy ? 'Checking...' : 'Use'),
+                      child: Text(busy ? 'कृपया पर्खनुहोस्...': 'ठिक छ'),
                     ),
                   ),
                 ],

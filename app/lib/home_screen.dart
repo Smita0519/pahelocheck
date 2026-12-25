@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Check your newborn for signs of jaundice.',
+              'बच्चाको छालाको फोटोबाट पहेँलोपन जाँच गर्नुहोस्।',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 22),
             ),
@@ -27,11 +27,11 @@ class HomeScreen extends StatelessWidget {
                                     builder: (_) => const ConsentScreen(),
                 ),
               ),
-              child: const Text('Start', style: TextStyle(fontSize: 20)),
+              child: const Text('सुरु गर्नुहोस्', style: TextStyle(fontSize: 20)),
             ),
             const SizedBox(height: 32),
             const Text(
-              'This is screening, not a diagnosis.',
+              'यो जाँच मात्र हो, रोगको निदान होइन।',
               textAlign: TextAlign.center,
             ),
           ],

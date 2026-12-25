@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'home_screen.dart';
+import 'server.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  runApp(const MyApp());
+  // wake the free server early; errors here don't matter
+  http.get(Uri.parse('$serverUrl/health')).ignore();
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

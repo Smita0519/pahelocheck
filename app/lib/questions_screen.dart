@@ -21,13 +21,13 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
 
     String? problem;
     if (d == null || h == null) {
-      problem = 'Enter both days and hours (0 is allowed).';
+      problem = 'दिन र घण्टा दुवै लेख्नुहोस् (0 पनि लेख्न मिल्छ)।';
     } else if (h > 23) {
-      problem = 'Hours must be 0 to 23.';
+      problem = 'घण्टा 0 देखि २३ सम्म हुनुपर्छ।';
     } else if (d * 24 + h > 672) {
-      problem = 'This check is only for babies up to 28 days old.';
+      problem = 'यो जाँच २८ दिनसम्मका बच्चाका लागि मात्र हो।';
     } else if (premature == null) {
-      problem = 'Choose whether the baby was born early.';
+      problem = 'बच्चा ३७ हप्ता नपुगी जन्मेको हो वा होइन, छान्नुहोस्।';
     }
     setState(() => error = problem);
     if (problem != null) return;
@@ -60,23 +60,23 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About your baby')),
+      appBar: AppBar(title: const Text('बच्चाको बारेमा')),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Text('How old is the baby?', style: TextStyle(fontSize: 20)),
+          const Text('बच्चा जन्मेको कति समय भयो? (जस्तै: ३ दिन र २ घण्टा)', style: TextStyle(fontSize: 20)),
           const SizedBox(height: 12),
-          numberBox('Days', days),
+          numberBox('दिन', days),
           const SizedBox(height: 12),
-          numberBox('Hours', hours),
+          numberBox('घण्टा', hours),
           const SizedBox(height: 24),
-          const Text('Was the baby born early?', style: TextStyle(fontSize: 20)),
+          const Text('के बच्चा ३७ हप्ता नपुगी जन्मेको हो?', style: TextStyle(fontSize: 20)),
           const SizedBox(height: 12),
           SegmentedButton<bool>(
             emptySelectionAllowed: true,
             segments: const [
-              ButtonSegment(value: true, label: Text('Yes')),
-              ButtonSegment(value: false, label: Text('No')),
+              ButtonSegment(value: true, label: Text('हो')),
+              ButtonSegment(value: false, label: Text('होइन')),
             ],
             selected: {?premature},
             onSelectionChanged: (s) => setState(() => premature = s.firstOrNull),
@@ -87,7 +87,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
           const SizedBox(height: 12),
           FilledButton(
             onPressed: next,
-            child: const Text('Next', style: TextStyle(fontSize: 20)),
+            child: const Text('अगाडि बढ्नुहोस्', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),
