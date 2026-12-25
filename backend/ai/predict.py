@@ -11,7 +11,7 @@ from ai.prepare import (colour_numbers, crop_box, cut_tiles, open_photo, photo_p
 
 MODEL_NAME = "skin-answers-v1"
 HERE = Path(__file__).parent
-M = np.load(HERE / "model.npz")
+M = dict(np.load(HERE / "model.npz"))    # read it all now, so many phones at once is safe
 LOW = json.loads((HERE / "cutoffs.json").read_text())["low"]
 NEED_SKIN = 0.6                         # this share of the box must be skin
 
@@ -49,8 +49,11 @@ def check_and_score(photo_bytes, age_hours, premature):
         return {"score": None, "retake": problem}
     pixels = np.concatenate([t.reshape(-1, 3) for t, ok in zip(tiles, skin) if ok])
     colour = colour_numbers(pixels[None])
-    x = np.hstack([colour, [answers(age_hours, premature)]]).astype(float)
-    level = (rbf("blood", x)[0] + small_net(x)[0]) / 2
+    # Most training babies under 2 days or over 18 days had low levels, so the model trusts the age
+    # too much there. Score those babies at the nearest usual age as well, and keep the higher one.
+    ages = {age_hours, min(max(age_hours, 48), 18 * 24)}
+    x = np.array([[*colour[0], *answers(a, premature)] for a in ages], dtype=float)
+    level = ((rbf("blood", x) + small_net(x)) / 2).max()
     score = float(np.clip(level / 25, 0, 1))
     if (colour[0, :3] < M["range_low"]).any() or (colour[0, :3] > M["range_high"]).any():
         score = max(score, LOW)         # colour never seen in training: never Green
