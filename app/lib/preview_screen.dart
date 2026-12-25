@@ -31,7 +31,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
   }
 
   Future<void> use() async {
-    if (busy) return; // ignore double taps
+    if (busy || !mounted) return; // ignore double taps and closed screens
     setState(() => busy = true);
     try {
       final answer = await screen(

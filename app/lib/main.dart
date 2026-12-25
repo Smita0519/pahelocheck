@@ -3,7 +3,9 @@ import 'package:http/http.dart' as http;
 import 'home_screen.dart';
 import 'server.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadServerUrl();
   runApp(const MyApp());
   // wake the free server early; errors here don't matter
   http.get(Uri.parse('$serverUrl/health')).ignore();

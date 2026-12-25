@@ -1,8 +1,23 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
-// Change this to your laptop's IP. Keep http:// and :8000.
-const String serverUrl = 'https://pahelocheck.onrender.com';
+const String defaultUrl = 'https://pahelocheck.onrender.com';
+String serverUrl = defaultUrl;
+
+Future<void> loadServerUrl() async {
+  final prefs = await SharedPreferences.getInstance();
+  serverUrl = prefs.getString('serverUrl') ?? defaultUrl;
+}
+
+// an empty box goes back to the normal server
+Future<void> saveServerUrl(String text) async {
+  var url = text.trim();
+  if (url.endsWith('/')) url = url.substring(0, url.length - 1);
+  serverUrl = url.isEmpty ? defaultUrl : url;
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('serverUrl', serverUrl);
+}
 
 Future<Map<String, dynamic>> screen({
   required String photoPath,

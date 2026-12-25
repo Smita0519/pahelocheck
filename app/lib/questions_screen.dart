@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'danger_screen.dart';
+
+// 25 -> २५
+String nepali(int n) =>
+    n.toString().split('').map((c) => '०१२३४५६७८९'[int.parse(c)]).join();
 
 class QuestionsScreen extends StatefulWidget {
   const QuestionsScreen({super.key});
@@ -10,21 +13,16 @@ class QuestionsScreen extends StatefulWidget {
 }
 
 class _QuestionsScreenState extends State<QuestionsScreen> {
-  final days = TextEditingController();
-  final hours = TextEditingController();
+  int? days;
+  int? hours;
   bool? premature;
   String? error;
 
   void next() {
-    final d = int.tryParse(days.text);
-    final h = int.tryParse(hours.text);
-
     String? problem;
-    if (d == null || h == null) {
-      problem = 'दिन र घण्टा दुवै लेख्नुहोस् (0 पनि लेख्न मिल्छ)।';
-    } else if (h > 23) {
-      problem = 'घण्टा 0 देखि २३ सम्म हुनुपर्छ।';
-    } else if (d * 24 + h > 672) {
+    if (days == null || hours == null) {
+      problem = 'दिन र घण्टा दुवै छान्नुहोस् (० पनि छान्न मिल्छ)।';
+    } else if (days! * 24 + hours! > 672) {
       problem = 'यो जाँच २८ दिनसम्मका बच्चाका लागि मात्र हो।';
     } else if (premature == null) {
       problem = 'बच्चा ३७ हप्ता नपुगी जन्मेको हो वा होइन, छान्नुहोस्।';
@@ -32,28 +30,28 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
     setState(() => error = problem);
     if (problem != null) return;
 
-    final ageHours = d! * 24 + h!;
     Navigator.push(
       context,
       MaterialPageRoute(
-                builder: (_) =>
-            DangerScreen(ageHours: ageHours, premature: premature!),
+        builder: (_) => DangerScreen(
+            ageHours: days! * 24 + hours!, premature: premature!),
       ),
     );
   }
 
-  Widget numberBox(String label, TextEditingController controller) {
-    return TextField(
-      controller: controller,
-      keyboardType: TextInputType.number,
-      inputFormatters: [
-        FilteringTextInputFormatter.digitsOnly,
-        LengthLimitingTextInputFormatter(2),
-      ],
+  // a list from 0 to max, shown in Nepali digits
+  Widget numberList(String label, int max, void Function(int?) onChanged) {
+    return DropdownButtonFormField<int>(
       decoration: InputDecoration(
         labelText: label,
         border: const OutlineInputBorder(),
       ),
+      menuMaxHeight: 300,
+      items: [
+        for (var i = 0; i <= max; i++)
+          DropdownMenuItem(value: i, child: Text(nepali(i))),
+      ],
+      onChanged: onChanged,
     );
   }
 
@@ -64,13 +62,17 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Text('बच्चा जन्मेको कति समय भयो? (जस्तै: ३ दिन र २ घण्टा)', style: TextStyle(fontSize: 20)),
+          const Text('बच्चा जन्मेको कति समय भयो? (जस्तै: ३ दिन र २ घण्टा)',
+              style: TextStyle(fontSize: 20)),
           const SizedBox(height: 12),
-          numberBox('दिन', days),
+          numberList('दिन', 28, (v) => days = v),
           const SizedBox(height: 12),
-          numberBox('घण्टा', hours),
+          numberList('घण्टा', 23, (v) => hours = v),
           const SizedBox(height: 24),
-          const Text('के बच्चा ३७ हप्ता नपुगी जन्मेको हो?', style: TextStyle(fontSize: 20)),
+          const Text(
+              'के बच्चा ३७ हप्ता (करिब साढे आठ महिना) नपुगी जन्मेको हो?',
+              style: TextStyle(fontSize: 20)),
+          const Text('थाहा नभए "हो" छान्नुहोस्।'),
           const SizedBox(height: 12),
           SegmentedButton<bool>(
             emptySelectionAllowed: true,
@@ -87,7 +89,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
           const SizedBox(height: 12),
           FilledButton(
             onPressed: next,
-            child: const Text('अगाडि बढ्नुहोस्', style: TextStyle(fontSize: 20)),
+            child: const Text('अर्को', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),
