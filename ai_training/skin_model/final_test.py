@@ -12,10 +12,10 @@ from joblib import Parallel, delayed
 from PIL import Image
 from sklearn.metrics import roc_auc_score
 
+from train_new import AI, NEO, table  # first, it also finds the backend folder
 from ai.predict import check_and_score
-from train_new import NEO, table
 
-cut = json.load(open("ai/cutoffs.json"))
+cut = json.load(open(AI / "cutoffs.json"))
 
 
 def one(r):

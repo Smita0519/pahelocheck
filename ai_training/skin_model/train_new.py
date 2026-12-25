@@ -16,7 +16,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC, SVR
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+AI = HERE.parent.parent / "backend" / "ai"       # the model the app uses
+sys.path.insert(0, str(AI.parent))
 from ai.prepare import colour_numbers  # noqa: E402
 
 DATA = Path.home() / "pahelocheck_data"
@@ -82,7 +83,7 @@ if __name__ == "__main__":
     score, sick = np.clip(guess / 25, 0, 1).round(2), level >= 12.9
     low = max(v for v in np.unique(score) if (score[sick] >= v).mean() >= .95)
     high = min(v for v in np.unique(score) if (score[~sick] >= v).mean() <= .05)
-    (HERE / "ai" / "cutoffs.json").write_text(json.dumps(
+    (AI / "cutoffs.json").write_text(json.dumps(
         {"low": round(float(low), 2), "high": round(float(high), 2)}) + "\n")
     print("low", low, "high", high, "| practice: caught", (score[sick] >= low).sum(), "of",
           sick.sum(), "cleared", (score[~sick] < low).sum(), "of", (~sick).sum(),
@@ -101,7 +102,7 @@ if __name__ == "__main__":
         out |= {f"net_w{i}": w, f"net_b{i}": b}
     seen = np.vstack(sets)[:, :3]
     out |= {"range_low": np.percentile(seen, .2, axis=0), "range_high": np.percentile(seen, 99.8, axis=0)}
-    np.savez_compressed(HERE / "ai" / "model.npz", **out)
+    np.savez_compressed(AI / "model.npz", **out)
     X = np.hstack([sets[0][:200], said[:200]])
     np.savez(DATA / "runs" / "new_check.npz", X=X, y=(blood.predict(X) + net.predict(X)) / 2)
-    print("saved", round((HERE / "ai" / "model.npz").stat().st_size / 1e6, 2), "MB")
+    print("saved", round((AI / "model.npz").stat().st_size / 1e6, 2), "MB")

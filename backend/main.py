@@ -31,7 +31,7 @@ def screen(photo: UploadFile | None = File(None),
         if photo is None:
             raise HTTPException(400, "photo is missing")
         try:
-            ai = check_and_score(photo.file.read())
+            ai = check_and_score(photo.file.read(), age_hours, premature)
         except OSError:
             raise HTTPException(400, "this file is not a photo")
         if ai["retake"]:

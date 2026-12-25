@@ -2,7 +2,9 @@
 
 Put photos in pahelocheck_data/phone/ and start each name with what it is:
 good_1.jpg  dark_1.jpg  bright_1.jpg  blurry_1.jpg   (AI-21)
-light_window.jpg  light_shade.jpg  light_bulb.jpg    (AI-22, the same adult hand)"""
+light_window.jpg  light_shade.jpg  light_bulb.jpg    (AI-22, the same adult hand)
+
+The score needs a baby's age, so every photo is scored as a 3 day old, not born early."""
 import sys
 
 import cv2
@@ -34,5 +36,5 @@ if __name__ == "__main__":
             right += says == WANT[kind]
             note = "ok" if says == WANT[kind] else "WRONG"
         print(f"{p.name:24} light {light:5.0f}  sharp {sharp:6.0f}  {says}  "
-              f"score {check_and_score(p.read_bytes())['score']}  {note}")
+              f"score {check_and_score(p.read_bytes(), 72, False)['score']}  {note}")
     print(right, "of", total, "judged correctly")

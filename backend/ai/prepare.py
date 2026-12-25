@@ -17,7 +17,7 @@ def crop_box(img, part=0.5, size=224):
     return box.resize((size, size))
 
 
-def photo_problem(img, min_sharp=15, min_light=60, max_light=220):
+def photo_problem(img, min_sharp=5, min_light=60, max_light=220):
     small = np.array(img.resize((500, 500)))
     gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY)
     if gray.mean() < min_light:
@@ -29,13 +29,23 @@ def photo_problem(img, min_sharp=15, min_light=60, max_light=220):
     return None                         # None means the photo is fine
 
 
-def skin_colour(crop):
-    """15 numbers that describe the colour of the skin only, not where it is."""
-    rgb = np.array(crop)
-    ycc = cv2.cvtColor(rgb, cv2.COLOR_RGB2YCrCb)
-    skin = (ycc[..., 1] > 135) & (ycc[..., 2] < 130)
-    if skin.mean() < 0.1:               # almost no skin found: use the whole crop
-        skin[:] = True
-    lab = cv2.cvtColor((rgb / 255).astype("float32"), cv2.COLOR_RGB2LAB)[skin]
-    low, high = np.percentile(lab, [10, 90], axis=0)
-    return np.concatenate([lab.mean(0), np.median(lab, 0), lab.std(0), low, high])
+def colour_numbers(pixels):
+    """15 numbers for the colour of each group of skin pixels (groups, pixels, 3), 0 to 255."""
+    lab = cv2.cvtColor((np.asarray(pixels) / 255).astype("float32"), cv2.COLOR_RGB2LAB)
+    low, middle, high = np.percentile(lab, [10, 50, 90], axis=1)
+    return np.hstack([lab.mean(1), middle, lab.std(1), low, high])
+
+
+def cut_tiles(crop):
+    """The crop as 16 small tiles, 40 x 40 each."""
+    a = cv2.resize(np.array(crop), (160, 160), interpolation=cv2.INTER_AREA)
+    return [a[r:r + 40, c:c + 40] for r in range(0, 160, 40) for c in range(0, 160, 40)]
+
+
+def tile_numbers(tile):
+    """10 numbers that help tell skin from cloth."""
+    lab = cv2.cvtColor((tile / 255).astype("float32"), cv2.COLOR_RGB2LAB)
+    light, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    return [light.mean(), a.mean(), b.mean(), light.std(), a.std(), b.std(),
+            a.mean() / (light.mean() + 5), b.mean() / (light.mean() + 5),
+            a.mean() / (abs(b.mean()) + 5), np.abs(cv2.Laplacian(light, cv2.CV_32F)).mean()]

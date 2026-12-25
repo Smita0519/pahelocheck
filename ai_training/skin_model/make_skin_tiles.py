@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent)]
+sys.path[:0] = [str(HERE.parent.parent / "backend"), str(HERE.parent)]
 from ai.prepare import cut_tiles, open_photo, tile_numbers  # noqa: E402
 from common import RUNS, crop_path, photo_path  # noqa: E402
 from crop_tool import crop_at, guess  # noqa: E402
