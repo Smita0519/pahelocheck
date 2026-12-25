@@ -17,7 +17,7 @@ def crop_box(img, part=0.5, size=224):
     return box.resize((size, size))
 
 
-def photo_problem(img, min_sharp=5, min_light=60, max_light=220):
+def photo_problem(img, min_sharp=1.2, min_light=60, max_light=220):
     small = np.array(img.resize((500, 500)))
     gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY)
     if gray.mean() < min_light:
