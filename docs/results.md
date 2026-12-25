@@ -1,7 +1,7 @@
 # AI results
 
 Training runs on the NJN dataset (zenodo.org/records/7825810, CC BY 4.0).
-**The locked test photos (fold -1) have not been scored. No number here is a final result.**
+**The locked NJN photos (fold -1) have not been scored. The final test of the model we use is at the end.**
 
 ## Photo count (AI-04)
 
@@ -87,7 +87,7 @@ For the other 106 the spot was picked by eye and saved in `ai_training/crop_poin
 
 ## First version 2 cut-offs (AI-24), replaced below
 
-The server uses the fold 0 model. Fold 0 check photos: 31 jaundiced, 85 normal. Small file AUC 0.828.
+Our first server used the fold 0 model. Fold 0 check photos: 31 jaundiced, 85 normal. Small file AUC 0.828.
 
 | Line | Value | Result |
 |---|---|---|
@@ -125,7 +125,7 @@ Two problems: too many false alarms, and heatmaps that point at the edges of the
 | Ignore the border of the crop | 0.71 to 0.76 |
 | Small tiles of clean skin only | 0.69 to 0.77 |
 | EfficientNet-B0 (not fine-tuned) | 0.76 to 0.80 |
-| **Version 2 mixed with a skin colour model (used now)** | **0.822**, worst 0.774 |
+| **Version 2 mixed with a skin colour model (best of our first try)** | **0.822**, worst 0.774 |
 
 - Half of the score now comes from skin colour only, which cannot look at edges. The network half still can.
 - The gain over version 2 is about 0.02, and could be zero with this few photos.
@@ -136,7 +136,7 @@ Cut-offs now come from all 5 folds (153 jaundiced, 429 normal): low 0.31, high 0
 
 | Low line | Jaundiced caught | Normal cleared |
 |---|---|---|
-| **0.31 (used now)** | 146 of 153 (95%) | 166 of 429 (39%) |
+| **0.31 (used in our first try)** | 146 of 153 (95%) | 166 of 429 (39%) |
 | 0.42 | 139 of 153 (91%) | 257 of 429 (60%) |
 | 0.46 | 131 of 153 (86%) | 277 of 429 (65%) |
 | 0.54 | 123 of 153 (80%) | 320 of 429 (75%) |
@@ -147,18 +147,23 @@ accuracy 0.78 and recall 0.75. It says staff labelled the babies by looking, not
 # New model: skin colour and parents' answers
 
 Trained on 596 babies from the NeoJaundice photos, which have real blood test results.
-It needs only a phone photo, the baby's age and whether the baby was born early. It is in
-`ai_training/skin_model/` and is **not in the app yet**.
+It needs only a phone photo, the baby's age and whether the baby was born early. **This is
+the model our server uses now.** The training code is in `ai_training/skin_model/`.
 
-Tested once on 149 other babies, 447 photos, without the colour card:
+Tested on 149 other babies, 447 photos, without the colour card:
 
-| | Result |
-|---|---|
-| AUC | 0.863 |
-| Jaundiced photos caught (12.9 or more) | 174 of 177 |
-| High jaundice caught (15 or more) | 118 of 120 |
-| Not jaundiced and cleared | 123 of 270 |
-| Under 8 and cleared | 97 of 132 |
+| | First test | With the age fix (used now) |
+|---|---|---|
+| AUC | 0.863 | 0.861 |
+| Jaundiced photos caught (12.9 or more) | 174 of 177 | 176 of 177 |
+| High jaundice caught (15 or more) | 118 of 120 | 120 of 120 |
+| Not jaundiced and cleared | 123 of 270 | 111 of 270 |
+| Under 8 and cleared | 97 of 132 | 88 of 132 |
+
+**The age fix:** very yellow babies under 2 days or over 18 days old could still get GREEN, because most
+training babies of those ages had low levels. Now they are also scored as if they were 2 or 18 days
+old, and the higher score counts. We found and chose this with the training babies only, then scored
+the 149 babies a second time. It catches more jaundice but gives a few more false alarms.
 
 We also trained MobileNetV3 on these photos. It scored 0.801 with the answers, and the simple model
 0.849, so we kept the simple one.

@@ -1,9 +1,10 @@
 # ai_training
 
-**The new model is in `skin_model/`.** The files below made the model the app uses today, and
-the new one still needs some of them (`common.py`, `crop_tool.py`, `crop_points.csv`, `labels_split.csv`).
+**Our server uses the model made in `skin_model/`.** The files below are from our first try with
+MobileNetV3. We keep them to show how we got here, and because the new model still needs
+`common.py`, `crop_tool.py`, `crop_points.csv` and `labels_split.csv`.
 
-Code that trains the jaundice model. **The baby photos are not here and must never be pushed.**
+Code that trains the jaundice models. **The baby photos are not here and must never be pushed.**
 They live in `pahelocheck_data` in your user folder (or wherever `PAHENLO_DATA` points):
 
     pahelocheck_data/raw/normal/normal/*.jpg
@@ -28,10 +29,7 @@ Photos: NJN dataset, https://zenodo.org/records/7825810 (CC BY 4.0).
 | `python baseline.py` | AI-11, AI-18 | simple colour model scores |
 | `python train.py 0` | AI-12, AI-19 | the model, checked on fold 0. Use 0 to 4 for AI-20 |
 | `python heatmap.py` | AI-23 | where the model looks |
-| `python convert.py` | AI-13, AI-24 | `backend/ai/jaundice.tflite` |
-| `python compare.py both`, then `python colour_model.py` | after AI-26 | `backend/ai/colour.json`, needs folds 0 to 4 trained |
-| `python cutoffs.py` | AI-13, AI-24 | `backend/ai/cutoffs.json` |
-| `python same_answer.py` | AI-25 | server score against training score |
+| `python compare.py both` | AI-20 | scores on all 5 folds |
 | `python photo_check.py` | AI-21, AI-22 | checks your own phone photos |
 
 **Version names:** the network is always MobileNetV3-Small. `mobilenet-v1` and `mobilenet-v2`
