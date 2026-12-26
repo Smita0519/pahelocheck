@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'danger_screen.dart';
+import 'look.dart';
 
 // 25 -> २५
 String nepali(int n) =>
@@ -21,11 +22,11 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
   void next() {
     String? problem;
     if (days == null || hours == null) {
-      problem = 'दिन र घण्टा दुवै छान्नुहोस् (० पनि छान्न मिल्छ)।';
+      problem = 'दिन र घण्टा दुवै छान्नुहोस्।';
     } else if (days! * 24 + hours! > 672) {
-      problem = 'यो जाँच २८ दिनसम्मका बच्चाका लागि मात्र हो।';
+      problem = 'यो २८ दिनसम्मका बच्चाका लागि हो।';
     } else if (premature == null) {
-      problem = 'बच्चा ३७ हप्ता नपुगी जन्मेको हो वा होइन, छान्नुहोस्।';
+      problem = '"हो" वा "होइन" छान्नुहोस्।';
     }
     setState(() => error = problem);
     if (problem != null) return;
@@ -44,55 +45,107 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
     return DropdownButtonFormField<int>(
       decoration: InputDecoration(
         labelText: label,
-        border: const OutlineInputBorder(),
+        filled: true,
+        fillColor: softTeal,
+        border: UnderlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide.none,
+        ),
       ),
       menuMaxHeight: 300,
       items: [
         for (var i = 0; i <= max; i++)
           DropdownMenuItem(value: i, child: Text(nepali(i))),
       ],
-      onChanged: onChanged,
+      onChanged: (v) => setState(() {
+        onChanged(v);
+        error = null;
+      }),
+    );
+  }
+
+  Widget choice(String text, bool value) {
+    final chosen = premature == value;
+    return Expanded(
+      child: Semantics(
+        selected: chosen,
+        child: FilledButton(
+          style: bigButton(chosen ? teal : softTeal, darkTeal),
+          onPressed: () => setState(() {
+            premature = value;
+            error = null;
+          }),
+          child: Text(text),
+        ),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('बच्चाको बारेमा')),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
+    const question = TextStyle(fontSize: 19, fontWeight: FontWeight.w600);
+    return AppPage(
+      title: 'बच्चाको बारेमा',
+      step: 2,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('बच्चा जन्मेको कति समय भयो? (जस्तै: ३ दिन र २ घण्टा)',
-              style: TextStyle(fontSize: 20)),
-          const SizedBox(height: 12),
-          numberList('दिन', 28, (v) => days = v),
-          const SizedBox(height: 12),
-          numberList('घण्टा', 23, (v) => hours = v),
-          const SizedBox(height: 24),
-          const Text(
-              'के बच्चा ३७ हप्ता (करिब साढे आठ महिना) नपुगी जन्मेको हो?',
-              style: TextStyle(fontSize: 20)),
-          const Text('थाहा नभए "हो" छान्नुहोस्।'),
-          const SizedBox(height: 12),
-          SegmentedButton<bool>(
-            emptySelectionAllowed: true,
-            segments: const [
-              ButtonSegment(value: true, label: Text('हो')),
-              ButtonSegment(value: false, label: Text('होइन')),
-            ],
-            selected: {?premature},
-            onSelectionChanged: (s) => setState(() => premature = s.firstOrNull),
-          ),
-          const SizedBox(height: 24),
           if (error != null)
-            Text(error!, style: const TextStyle(color: Colors.red)),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: next,
-            child: const Text('अर्को', style: TextStyle(fontSize: 20)),
-          ),
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                  color: softRed, borderRadius: BorderRadius.circular(16)),
+              child: Text(error!, style: const TextStyle(color: darkRed)),
+            ),
+          FilledButton(onPressed: next, child: const Text('अर्को')),
         ],
       ),
+      children: [
+        SoftCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const RoundIcon(Icons.cake),
+              const SizedBox(height: 12),
+              const Text('बच्चा जन्मेको कति भयो?',
+                  style: question),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(child: numberList('दिन', 28, (v) => days = v)),
+                  const SizedBox(width: 12),
+                  Expanded(child: numberList('घण्टा', 23, (v) => hours = v)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        SoftCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const RoundIcon(Icons.calendar_month),
+              const SizedBox(height: 12),
+              const Text(
+                  '३७ हप्ता (साढे ८ महिना) नपुगी जन्मेको हो?',
+                  style: question),
+              const SizedBox(height: 4),
+              const Text('थाहा नभए "हो" छान्नुहोस्।',
+                  style: TextStyle(fontSize: 16)),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  choice('हो', true),
+                  const SizedBox(width: 12),
+                  choice('होइन', false),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

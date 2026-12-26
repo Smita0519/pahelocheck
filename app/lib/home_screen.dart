@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'consent_screen.dart';
+import 'look.dart';
 import 'server.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -32,35 +33,80 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: GestureDetector(
-          onLongPress: () => editServer(context),
-          child: const Text('PahenloCheck'),
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
+      backgroundColor: teal,
+      body: SafeArea(
+        bottom: false,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'बच्चाको छालाको फोटोबाट पहेँलोपन जाँच गर्नुहोस्।',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 22),
-            ),
-            const SizedBox(height: 32),
-            FilledButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ConsentScreen()),
+            Expanded(
+              child: Center(
+                child: FittedBox(
+                  child: Column(
+                    children: [
+                      const BabyFace(),
+                      const SizedBox(height: 16),
+                      GestureDetector(
+                        onLongPress: () => editServer(context),
+                        child: const Text('PahenloCheck',
+                            style: TextStyle(
+                                fontSize: 36,
+                                fontWeight: FontWeight.bold,
+                                color: darkTeal)),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              child: const Text('सुरु गर्नुहोस्', style: TextStyle(fontSize: 20)),
             ),
-            const SizedBox(height: 32),
-            const Text(
-              'यो जाँच मात्र हो, रोगको निदान होइन।',
-              textAlign: TextAlign.center,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+              decoration: const BoxDecoration(
+                color: softTeal,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(36)),
+              ),
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  children: [
+                    const Text(
+                      'एउटा फोटोबाट बच्चाको पहेँलोपन जाँच्नुहोस्',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                          color: darkTeal),
+                    ),
+                    const SizedBox(height: 24),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        RoundIcon(Icons.camera_alt, size: 56),
+                        Icon(Icons.chevron_right, color: darkTeal, size: 32),
+                        RoundIcon(Icons.health_and_safety, size: 56),
+                        Icon(Icons.chevron_right, color: darkTeal, size: 32),
+                        RoundIcon(Icons.volume_up, size: 56),
+                      ],
+                    ),
+                    const SizedBox(height: 28),
+                    FilledButton(
+                      style: bigButton(sun, darkTeal),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const ConsentScreen()),
+                      ),
+                      child: const Text('सुरु गर्नुहोस्'),
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'यो जाँच हो, रोगको निदान होइन।',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 15, color: darkTeal),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
