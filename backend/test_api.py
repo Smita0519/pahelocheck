@@ -1,7 +1,7 @@
 from io import BytesIO
 
 from fastapi.testclient import TestClient
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from main import app
 
@@ -47,3 +47,23 @@ def test_danger_sign_without_photo_is_red():
 def test_wrong_age():
     r = client.post("/screen", files={"photo": photo((200, 170, 140))}, data=form(age=9999))
     assert r.status_code == 422
+
+
+def blue_cloth(blur=0):
+    img = Image.new("RGB", (400, 400), (95, 130, 190))
+    for x in range(0, 400, 20):
+        img.paste((120, 155, 215), (x, 0, x + 10, 400))
+    buf = BytesIO()
+    img.filter(ImageFilter.GaussianBlur(blur)).save(buf, "PNG")
+    buf.seek(0)
+    return ("a.png", buf, "image/png")
+
+
+def test_clear_photo_without_skin():
+    r = client.post("/screen", files={"photo": blue_cloth()}, data=form())
+    assert r.json()["retake"] == "not_on_skin"
+
+
+def test_blurry_photo_says_blurry():
+    r = client.post("/screen", files={"photo": blue_cloth(blur=30)}, data=form())
+    assert r.json()["retake"] == "blurry"

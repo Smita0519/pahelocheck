@@ -39,14 +39,12 @@ def answers(age_hours, premature):
 def check_and_score(photo_bytes, age_hours, premature):
     img = open_photo(io.BytesIO(photo_bytes))
     problem = photo_problem(img)
-    if problem in ("too_dark", "too_bright"):
+    if problem:                         # before the skin check: a blurry photo can hide the skin
         return {"score": None, "retake": problem}
     tiles = cut_tiles(crop_box(img))
     skin = rbf("skin", np.array([tile_numbers(t) for t in tiles])) > 0
     if skin.mean() < NEED_SKIN:
         return {"score": None, "retake": "not_on_skin"}
-    if problem:
-        return {"score": None, "retake": problem}
     pixels = np.concatenate([t.reshape(-1, 3) for t, ok in zip(tiles, skin) if ok])
     colour = colour_numbers(pixels[None])
     # Most training babies under 2 days or over 18 days had low levels, so the model trusts the age
