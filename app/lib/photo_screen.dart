@@ -1,22 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'delete_copy.dart' if (dart.library.js_interop) 'delete_copy_web.dart';
+import 'look.dart';
 import 'preview_screen.dart';
 
 class PhotoScreen extends StatelessWidget {
   const PhotoScreen(
-      {super.key, required this.ageHours, required this.premature});
+      {super.key,
+      required this.ageHours,
+      required this.premature,
+      this.danger = false});
 
   final int ageHours;
   final bool premature;
+  final bool danger; // a danger sign was ticked
 
   Future<void> pick(BuildContext context, ImageSource source) async {
     final photo = await ImagePicker().pickImage(source: source);
-    if (photo == null || !context.mounted) return; // user cancelled
+    if (photo == null) return; // user cancelled
+    final bytes = await photo.readAsBytes();
+    await deleteCopy(photo.path);
+    if (!context.mounted) return;
     Navigator.push(
       context,
       MaterialPageRoute(
-                builder: (_) => PreviewScreen(
-            photoPath: photo.path, ageHours: ageHours, premature: premature),
+        builder: (_) => PreviewScreen(
+            photo: bytes,
+            ageHours: ageHours,
+            premature: premature,
+            danger: danger),
       ),
     );
   }
@@ -24,23 +36,19 @@ class PhotoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const tips = [
-      'झ्याल नजिकै दिनको उज्यालोमा खिच्नुहोस्।',
-      'फ्ल्यास प्रयोग नगर्नुहोस्।',
-      'पहेँलो बत्ती निभाउनुहोस्।',
-      'छाती वा निधारको खुला छालाको फोटो खिच्नुहोस्।',
+      (Icons.wb_sunny, 'दिनको उज्यालोमा'),
+      (Icons.flash_off, 'फ्ल्यास बन्द'),
+      (Icons.lightbulb_outline, 'पहेँलो बत्ती बन्द'),
+      (Icons.child_care, 'छाती वा निधारको खुला छाला'),
     ];
-    return Scaffold(
-      appBar: AppBar(title: const Text('फोटो खिच्ने तरिका')),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
+    return AppPage(
+      title: 'फोटो खिच्ने तरिका',
+      step: 4,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (final tip in tips)
-            ListTile(
-              leading: const Icon(Icons.check_circle),
-              title: Text(tip, style: const TextStyle(fontSize: 18)),
-            ),
-          const SizedBox(height: 24),
           FilledButton.icon(
+            style: bigButton(sun, darkTeal),
             onPressed: () => pick(context, ImageSource.camera),
             icon: const Icon(Icons.camera_alt),
             label: const Text('फोटो खिच्नुहोस्'),
@@ -53,6 +61,18 @@ class PhotoScreen extends StatelessWidget {
           ),
         ],
       ),
+      children: [
+        for (final (icon, tip) in tips)
+          SoftCard(
+            child: Row(
+              children: [
+                RoundIcon(icon, size: 56),
+                const SizedBox(width: 16),
+                Expanded(child: Text(tip)),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }
