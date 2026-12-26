@@ -131,9 +131,6 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
               const Text(
                   '३७ हप्ता (साढे ८ महिना) नपुगी जन्मेको हो?',
                   style: question),
-              const SizedBox(height: 4),
-              const Text('थाहा नभए "हो" छान्नुहोस्।',
-                  style: TextStyle(fontSize: 16)),
               const SizedBox(height: 16),
               Row(
                 children: [
